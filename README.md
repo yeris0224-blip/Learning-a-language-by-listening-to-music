@@ -70,7 +70,7 @@ python scripts/update_index.py site
 
 **② 逐句精学：左边整首歌词，右边当前句解析，点哪句看哪句**
 
-每句含三样东西：成分骨架（色块标出主语/谓语/状语，让语序看得见）、为什么这么说（只挑有句法特点的句子）、生词与语法。底部是笔记区，可打字，也可用触控笔手写——涂改圈画用笔比键盘自然。
+每句含三样东西：成分骨架（色块标出主语/谓语/状语，让语序看得见）、为什么这么说（只挑有句法特点的句子）、生词与语法。底部是笔记区，可打字，也可用触控笔手写——涂改圈画用笔比键盘自然。这一屏就是页首那张图。
 
 **③ 歌曲目录：一首歌一个独立页面，互不影响，可以无限加**
 
@@ -174,7 +174,7 @@ references/
 
 ## 局限
 
-诚实列几条：
+已知的取舍与不足：
 
 - **笔记只存本机**（localStorage）。换设备看不到自己写的东西；这是有意取舍——不想为笔记引入账号和后端。
 - **飞书不能由网页实时写入**。飞书接口不允许浏览器跨域写，所以学习库的登记走命令行，页面本身是只读的。
@@ -189,7 +189,8 @@ references/
 放到 WorkBuddy 的技能目录：
 
 ```bash
-git clone <this-repo> ~/.workbuddy/skills/lyrics-study-page
+git clone https://github.com/yeris0224-blip/Learning-a-language-by-listening-to-music.git \
+  ~/.workbuddy/skills/lyrics-study-page
 ```
 
 复制配置模板，填自己的飞书与多维表格信息：
