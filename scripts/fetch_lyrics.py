@@ -18,13 +18,28 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 HDR = {"User-Agent": UA, "Referer": "https://music.163.com/",
        "Accept": "application/json, text/plain, */*"}
 
-# 网易云歌词文件头部常混入制作人员名单，不是唱词
+# 网易云歌词文件头部常混入制作人员名单，不是唱词。
+# 关键词到冒号之间可能夹英文角色名，如「总监制 Directed by：」「混音/录制/和声 Mixed/Recorded/… By：」，
+# 所以不能要求关键词后面紧跟冒号，放一段（限长）任意字符再找冒号。
 CREDIT = re.compile(
-    r"^\s*(作词|作曲|编曲|制作人?|出品人?|监制|混音|母带|录音|配唱|和声|吉他|贝斯|鼓|键盘|"
+    r"^\s*(作词|作曲|编曲|总监制|制作指导|制作助理|制作人?|出品人?|监制|混音|母带|录音|配唱|和声|吉他|贝斯|鼓|键盘|"
     r"弦乐|OP|SP|发行|策划|统筹|企划|封面|美术|翻译|词曲|Produced|Written|Lyrics?|Composer|"
-    r"Arranger|Mixed|Mastered)\s*[:：]"
+    r"Arranger|Mixed|Mastered|Directed|Recorded|Background\s+Vocal)",
+    re.I,
 )
+CREDIT_TAIL = re.compile(r".{0,90}[:：]")
 NOISE = re.compile(r"^(纯音乐，请欣赏|暂无歌词|此歌曲为没有填词的纯音乐.*)$")
+
+
+def is_credit(line):
+    """制作名单行：行首是角色词，且后面 90 字内出现冒号。
+    冒号这一条是防误伤——歌词里「鼓」「翻译」开头的句子不带冒号。"""
+    s = line.strip()
+    m = CREDIT.match(s)
+    if not m:
+        return False
+    rest = s[m.end():]
+    return bool(CREDIT_TAIL.match(rest))
 
 
 def fetch(url):
@@ -91,7 +106,7 @@ def build(song_id, tol=0.6):
 
     rows, seen, dup = [], {}, 0
     for t, s in orig:
-        if CREDIT.match(s) or NOISE.match(s):
+        if is_credit(s) or NOISE.match(s):
             continue
         cn = ""
         if trans:
