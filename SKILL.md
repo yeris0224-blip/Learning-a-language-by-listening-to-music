@@ -90,7 +90,9 @@ python scripts/build_page.py song.json -o site/maboy.html --lang ko
 ```bash
 python scripts/update_index.py site
 ```
-扫目录里带 `<!--META ...-->` 的页面，重生成目录页，按生成时间编号。
+扫目录里带 `<!--META ...-->` 的页面，重生成目录页。
+
+编号顺序：META 里有 `"seq"` 就按 seq 排，没有才退回按文件时间。**给已有页面补 META 时要带上 seq**（整数），否则一改文件时间，目录里的序号就全乱了。build_page 写的 META 不含 seq，需要固定顺序就手动补。
 
 然后**发布前必须问用户**（这是对外动作，会替换线上内容）：
 
@@ -110,6 +112,14 @@ python scripts/update_index.py site
 | 英语 | 语序 · **小词** · 修饰 · 从句 · **时态** · 口语 |
 
 现成模板在 `assets/think_ko.html`、`think_ja.html`、`think_en.html`，直接复用即可，但**要把里面的例证句换成当前这首歌的句子**——否则用户会看出这是模板，而且他学的是这首歌。
+
+做法：把模板复制到 song.json 旁边（如 `songs/seasons_think_en.html`），替换正文和例句，再用 `--think` 传给 build_page：
+
+```bash
+python scripts/build_page.py song.json -o site/seasons.html --lang en --think songs/seasons_think_en.html
+```
+
+只换文字，别动 `<div class="think">` / `.tab2` / `.tpane` 的层级，脚本靠它们切标签。
 
 改写要点见 `references/think-modules.md`。
 

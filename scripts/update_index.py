@@ -41,7 +41,9 @@ def scan(site):
         meta["key"] = meta.get("key") or f[:-5]
         meta["mtime"] = os.path.getmtime(p)
         items.append(meta)
-    return sorted(items, key=lambda x: x["mtime"])
+    # META 里写了 seq 就按 seq 排（编号稳定，不随复制/编辑时间乱跳），否则退回按文件时间
+    return sorted(items, key=lambda x: (x.get("seq") if isinstance(x.get("seq"), int) else 10 ** 6,
+                                        x["mtime"]))
 
 
 def main():

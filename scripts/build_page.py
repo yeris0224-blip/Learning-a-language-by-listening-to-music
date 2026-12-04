@@ -78,9 +78,9 @@ def to_row(r):
     ]
 
 
-def render(d, lang):
+def render(d, lang, think_override=None):
     tpl = open(os.path.join(ASSETS, "template.html"), encoding="utf-8").read()
-    think_path = os.path.join(ASSETS, "think_%s.html" % lang)
+    think_path = think_override or d.get("think") or os.path.join(ASSETS, "think_%s.html" % lang)
     if not os.path.exists(think_path):
         raise SystemExit("没有 %s 的造句思维模块：%s" % (lang, think_path))
     think = open(think_path, encoding="utf-8").read()
@@ -115,6 +115,8 @@ def main():
     ap.add_argument("song", help="song.json")
     ap.add_argument("-o", "--out", required=True, help="输出 html 路径")
     ap.add_argument("--lang", choices=sorted(CAP), help="ko/ja/en，默认取 song.json 的 lang")
+    ap.add_argument("--think", help="自定义造句思维模块 html（例证换成这首歌的句子时用），"
+                                    "不传则用 assets/think_<lang>.html")
     ap.add_argument("--force", action="store_true", help="有错误也照样写入")
     a = ap.parse_args()
 
@@ -137,7 +139,7 @@ def main():
         if not a.force:
             raise SystemExit("体检未通过，未写入。修好再来，或用 --force 强写。")
 
-    out = render(d, lang)
+    out = render(d, lang, a.think)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     open(a.out, "w", encoding="utf-8").write(out)
     print("已生成 %s（%d 句，%d 字节）" % (a.out, len(d["rows"]), len(out)))
