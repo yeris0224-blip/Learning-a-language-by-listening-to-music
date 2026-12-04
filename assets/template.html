@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{H1}} — 逐句精学</title>
+<style>
+:root{--bg:#faf9f7;--card:#fff;--ink:#252420;--mut:#77746c;--line:#e6e3dc;--acc:#2f6fdb;--warn:#b8761a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+header{margin-bottom:12px}
+h1{font-size:20px;font-weight:600;letter-spacing:-.2px}
+.sub{color:var(--mut);font-size:12px;margin-top:3px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 14px;font-size:12px;color:var(--mut)}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ly{max-height:70vh;overflow-y:auto}
+.lrow{display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid #f2f0eb}
+.lrow:last-child{border-bottom:none}
+.lrow.on{background:#eef2f9}
+.lnum{color:var(--mut);font-size:11px;width:20px;flex-shrink:0;text-align:right}
+.ltxt{flex:1;min-width:0;text-align:left;border:none;background:transparent;padding:9px 2px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink);line-height:1.45}
+.ltxt:hover{color:var(--acc)}
+.lrow.on .ltxt{color:var(--acc);font-weight:500}
+.rep{color:var(--warn);font-size:10px;margin-left:4px}
+.detail{padding:16px 18px;min-height:420px}
+.dtitle{font-size:15px;font-weight:600;line-height:1.5;margin-bottom:2px}
+.dcn{color:var(--mut);font-size:13px;margin-bottom:8px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid #f2f0eb;font-size:13px}
+.item .k{color:var(--mut);font-size:12px}
+.item .v{line-height:1.8}
+.note{color:var(--mut);font-size:11px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#252420;color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+.mynote{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.mynotehead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.mynotehead .h{font-size:13px;font-weight:600}
+.mynotehead .s{font-size:11px;color:var(--mut)}
+.mini{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;color:var(--mut)}
+.mini:hover{border-color:var(--acc);color:var(--acc)}
+#mynote{width:100%;min-height:92px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:9px 10px;font:inherit;font-size:13px;line-height:1.6;resize:vertical}
+#mynote:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px rgba(47,111,219,.1)}
+.tabs{display:flex;gap:6px;margin:7px 0}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--mut)}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.minirow{display:flex;gap:6px;justify-content:flex-end;margin-bottom:6px}
+.drawbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:7px;font-size:11px;color:var(--mut)}
+.color{width:18px;height:18px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.color.on{border-color:var(--acc);box-shadow:0 0 0 2px rgba(47,111,219,.12)}
+#pad{width:100%;height:220px;border:1px solid var(--line);border-radius:8px;background:#fff;touch-action:none;display:block;cursor:crosshair}
+.think{margin:10px 0 14px;border:1px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:none;background:none;padding:11px 14px;font:inherit;cursor:pointer;text-align:left}
+.thead .tl{font-size:13px;font-weight:600;color:var(--ink)}
+.thead .tr{font-size:11px;color:var(--mut)}
+.thead .tr b{color:var(--acc);font-weight:500;margin-left:7px}
+.tbody{padding:0 14px 14px;font-size:13px;line-height:1.78;border-top:1px solid #f2f0eb;color:#3d3b36}
+.lead{margin:12px 0 13px}
+.lead b{color:var(--ink)}
+.ord{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;padding:10px 11px;background:#fbfaf8;border-radius:8px}
+.ordrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
+.ordrow .lg{width:32px;flex-shrink:0;color:var(--mut);font-size:11px}
+.blk{padding:3px 8px;border-radius:6px;font-size:12px;white-space:nowrap}
+.b-s{background:#e8effa;color:#2f5c9e}
+.b-o{background:#fdeee2;color:#a55f22}
+.b-v{background:#e6f3ea;color:#2c6b41}
+.b-a{background:#f0eee9;color:#6c675c}
+.ar{color:#c9c4b9;font-size:10px}
+.rules{margin:0 0 12px;padding-left:17px}
+.rules li{margin-bottom:7px}
+.rules b{color:var(--ink)}
+.demo{background:#fbfaf8;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.9;color:#57544c}
+.demo .ex{color:var(--ink);font-weight:500}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.tab2{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer;color:var(--mut);font-family:inherit}
+.tab2:hover{border-color:var(--acc);color:var(--acc)}
+.tab2.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tpane{display:none;animation:fin .18s ease}
+.tpane.on{display:block}
+@keyframes fin{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+.tpane p{margin:0 0 9px}
+.tpane p:last-child{margin-bottom:0}
+.tpane b{color:var(--ink);font-weight:600}
+.tpane .ex{display:block;margin:8px 0 10px;padding:8px 11px;background:#fbfaf8;border-left:2px solid var(--acc);border-radius:0 6px 6px 0;font-size:12px;line-height:1.8;color:#4a4841}
+.pgrid{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 10px;margin:8px 0 10px;font-size:12.5px;line-height:1.7}
+.pgrid .pk{color:var(--acc);font-weight:500;white-space:nowrap}
+.pgrid .pv{color:#4a4841}
+.why{margin:0 0 10px;padding:8px 11px;background:#f7f6f2;border-radius:8px;font-size:12.5px;line-height:1.78;color:#4a4841}
+.why b{display:block;font-size:10px;color:var(--mut);font-weight:400;margin-bottom:2px;letter-spacing:.02em}
+.skel{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;margin:0 0 10px;padding:9px 10px;background:#fbfaf8;border:1px solid var(--line);border-radius:8px}
+.skel .cap{width:100%;font-size:10px;color:var(--mut);letter-spacing:.02em;margin-bottom:1px}
+.cell{display:flex;flex-direction:column;padding:3px 8px;border-radius:6px;font-size:13px;line-height:1.4}
+.cell i{font-style:normal;font-size:9.5px;opacity:.7;margin-top:1px}
+.cell.c-s{background:#e8effa;color:#2f5c9e}
+.cell.c-o{background:#fdeee2;color:#a55f22}
+.cell.c-v{background:#e6f3ea;color:#2c6b41}
+.cell.c-a{background:#f0eee9;color:#6c675c}
+.cell.c-m{background:#f0ecf7;color:#5b4a86}
+.cell.c-x{background:#f6ecec;color:#8c4a45}
+.skel .pl{align-self:center;color:#c9c4b9;font-size:10px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.ly{max-height:38vh}.detail{min-height:auto}h1{font-size:18px}#mynote{min-height:110px}#pad{height:260px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>{{H1}}</h1>
+<div class="sub">{{SUB}}</div>
+</header>
+<div class="bar">
+<a class="btn" id="home" href="index.html">← 歌曲目录</a>
+<span>点歌词看解析 · 笔记可打字，也可用触控笔写</span>
+</div>
+<!--THINK--><div class="grid">
+<div class="panel">
+<div class="ly" id="ly"></div>
+<div class="mynote">
+  <div class="mynotehead">
+    <span class="h">我的笔记</span>
+    <span class="s" id="notestate">自动保存在本机</span>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="tabText" type="button">文字笔记</button>
+    <button class="tab" id="tabDraw" type="button">手写笔记（触控笔）</button>
+  </div>
+  <div id="paneText">
+    <div class="minirow"><button class="mini" id="exportNote" type="button">导出笔记</button><button class="mini" id="clearNote" type="button">清空本句</button></div>
+    <textarea id="mynote" placeholder="自己补充语法疑问、例句或记忆提示……"></textarea>
+  </div>
+  <div id="paneDraw" hidden>
+    <div class="drawbar">
+      <span>笔：</span>
+      <button class="color on" id="inkBlack" type="button" title="黑色" style="background:#252420"></button>
+      <button class="color" id="inkBlue" type="button" title="蓝色" style="background:#2f6fdb"></button>
+      <button class="color" id="inkRed" type="button" title="红色" style="background:#c8413a"></button>
+      <span id="penstate">可用触控笔/手指直接写，笔压会保留</span>
+      <button class="mini" id="undoDraw" type="button">撤销</button>
+      <button class="mini" id="clearDraw" type="button">清空本句</button>
+      <button class="mini" id="exportDraw" type="button">导出手写图</button>
+    </div>
+    <canvas id="pad" aria-label="手写笔记画布"></canvas>
+  </div>
+</div>
+</div>
+<div class="panel detail">
+<div class="dtitle" id="ttl"></div>
+<div class="dcn" id="cn"></div>
+<div class="skel" id="skel" hidden></div>
+<div class="why" id="why" hidden></div>
+<div id="det"></div>
+<div class="note">笔记和手写保存在这台设备的浏览器里。重复出现的歌词只在第一次出现处解析，后面标出重复次数。</div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const SN="{{KEY}}";
+(function(){const h=document.getElementById("home");if(h)h.href="index.html"+location.search;})();
+const d=/*__DATA__*/[];
+const NOTE_KEY="study_notes_"+SN, DRAW_KEY="study_draw_"+SN;
+let notes=[];try{notes=JSON.parse(localStorage.getItem(NOTE_KEY)||"[]")}catch(e){notes=[]}
+let drawings=[];try{drawings=JSON.parse(localStorage.getItem(DRAW_KEY)||"[]")}catch(e){drawings=[]}
+const SHOW=[{k:3,t:"生词"},{k:4,t:"语法"}];
+let cur=0;
+const ly=document.getElementById('ly'), mynote=document.getElementById('mynote');
+function saveNotes(){try{localStorage.setItem(NOTE_KEY,JSON.stringify(notes));return true}catch(e){document.getElementById('notestate').textContent='本机存储不可用，请及时导出';return false}}
+function renderNote(){mynote.value=notes[cur]||'';document.getElementById('notestate').textContent=notes[cur]?'已保存在本机':'自动保存在本机'}
+mynote.addEventListener('input',()=>{notes[cur]=mynote.value;if(saveNotes())document.getElementById('notestate').textContent='已保存'});
+const pad=document.getElementById('pad'),ctx=pad.getContext('2d');
+let activeTab='text',penColor='#252420',drawing=false,stroke=null;
+function saveDraw(){try{localStorage.setItem(DRAW_KEY,JSON.stringify(drawings));return true}catch(e){document.getElementById('penstate').textContent='本机存储不可用，请及时导出手写图';return false}}
+function setTab(t){
+  activeTab=t;
+  document.getElementById('paneText').hidden=(t!=='text');
+  document.getElementById('paneDraw').hidden=(t!=='draw');
+  document.getElementById('tabText').classList.toggle('on',t==='text');
+  document.getElementById('tabDraw').classList.toggle('on',t==='draw');
+  if(t==='draw')requestAnimationFrame(fitPad);
+}
+document.getElementById('tabText').onclick=()=>setTab('text');
+document.getElementById('tabDraw').onclick=()=>setTab('draw');
+[['inkBlack','#252420'],['inkBlue','#2f6fdb'],['inkRed','#c8413a']].forEach(pair=>{document.getElementById(pair[0]).onclick=()=>{
+  penColor=pair[1];document.querySelectorAll('.color').forEach(b=>b.classList.remove('on'));document.getElementById(pair[0]).classList.add('on')
+}});
+function drawStrokesTo(g,strokes,x,y,w,h){
+  strokes.forEach(s=>{
+    if(!s.pts||!s.pts.length)return;
+    g.strokeStyle=s.c;g.lineCap='round';g.lineJoin='round';
+    if(s.pts.length===1){const p=s.pts[0];g.fillStyle=s.c;g.beginPath();g.arc(x+p[0]*w,y+p[1]*h,s.w*(0.45+p[2]*0.9),0,Math.PI*2);g.fill();return}
+    for(let i=1;i<s.pts.length;i++){
+      const a=s.pts[i-1],b=s.pts[i];g.lineWidth=s.w*(0.45+b[2]*0.9);
+      g.beginPath();g.moveTo(x+a[0]*w,y+a[1]*h);g.lineTo(x+b[0]*w,y+b[1]*h);g.stroke();
+    }
+  });
+}
+function redraw(){const w=pad.clientWidth,h=pad.clientHeight;ctx.clearRect(0,0,w,h);drawStrokesTo(ctx,drawings[cur]||[],0,0,w,h)}
+function fitPad(){const r=pad.getBoundingClientRect(),dpr=window.devicePixelRatio||1;pad.width=Math.max(1,Math.round(r.width*dpr));pad.height=Math.max(1,Math.round(r.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);redraw()}
+function pointOf(e){const r=pad.getBoundingClientRect(),p=e.pointerType==='pen'?Math.max(.05,Math.min(1,e.pressure||.5)):.5;return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,p]}
+pad.addEventListener('pointerdown',e=>{
+  e.preventDefault();pad.setPointerCapture(e.pointerId);drawing=true;
+  stroke={c:penColor,w:2.6,pts:[pointOf(e)]};
+  if(!drawings[cur])drawings[cur]=[];drawings[cur].push(stroke);redraw();
+});
+pad.addEventListener('pointermove',e=>{
+  if(!drawing)return;e.preventDefault();const p=pointOf(e),last=stroke.pts[stroke.pts.length-1];
+  if(Math.hypot(p[0]-last[0],p[1]-last[1])<.001&&Math.abs(p[2]-last[2])<.05)return;
+  stroke.pts.push(p);redraw();
+});
+function endStroke(){if(!drawing)return;drawing=false;stroke=null;if(saveDraw())document.getElementById('penstate').textContent='笔迹已保存在本机'}
+pad.addEventListener('pointerup',endStroke);pad.addEventListener('pointercancel',endStroke);pad.addEventListener('pointerleave',e=>{if(drawing&&e.buttons===0)endStroke()});
+window.addEventListener('resize',()=>{if(activeTab==='draw')fitPad()});
+document.getElementById('undoDraw').onclick=()=>{if(!drawings[cur]||!drawings[cur].length)return toast('本句还没有笔迹');drawings[cur].pop();saveDraw();redraw();toast('已撤销一笔')};
+document.getElementById('clearDraw').onclick=()=>{if(!drawings[cur]||!drawings[cur].length)return toast('本句还没有笔迹');if(confirm('清空第 '+(cur+1)+' 句的手写笔记？')){drawings[cur]=[];saveDraw();redraw();toast('已清空本句手写')}};
+document.getElementById('exportDraw').onclick=()=>{
+  const items=[];drawings.forEach((s,i)=>{if(s&&s.length)items.push([i,s])});
+  if(!items.length)return toast('还没有手写笔记');
+  const W=760,head=44,ph=220,gap=16,H=40+items.length*(head+ph+gap)+30,dpr=window.devicePixelRatio||1;
+  const c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.fillStyle='#252420';g.font='600 16px sans-serif';g.fillText('《{{SONG}}》我的手写笔记',24,28);
+  items.forEach((it,n)=>{const i=it[0],s=it[1],y=40+n*(head+ph+gap);g.fillStyle='#77746c';g.font='12px sans-serif';g.fillText((i+1)+'. '+d[i][0],24,y+24);g.strokeStyle='#e6e3dc';g.strokeRect(24,y+34,W-48,ph);drawStrokesTo(g,s,24,y+34,W-48,ph)});
+  c.toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='{{SONG}}_我的手写笔记.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('手写图已下载')},'image/png');
+};
+d.forEach((x,i)=>{
+  const row=document.createElement('div');row.className='lrow';
+  const num=document.createElement('span');num.className='lnum';num.textContent=i+1;
+  const b=document.createElement('button');b.className='ltxt';b.type='button';
+  b.textContent=x[0];
+  if(typeof x[12]==='number'&&x[12]>0){const rp=document.createElement('span');rp.className='rep';rp.textContent=' ↩×'+x[12];b.appendChild(rp)}
+  b.onclick=()=>{cur=i;render()};
+  row.append(num,b);ly.appendChild(row);
+});
+const RC={'主语':'c-s','主题':'c-s','宾语':'c-o','谓语':'c-v','状语':'c-a','连接':'c-a','定语':'c-m','呼唤':'c-x'};
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function renderSkel(x){
+  const box=document.getElementById('skel');
+  const raw=(x&&x[13])||'';
+  if(!raw){box.hidden=true;box.innerHTML='';return}
+  box.hidden=false;
+  const parts=raw.split('|').map(function(seg){
+    const p=seg.split('^'),t=p[0],role=p[1]||'';
+    return '<span class="cell '+(RC[role]||'c-a')+'">'+esc(t)+'<i>'+esc(role)+'</i></span>';
+  });
+  box.innerHTML='<span class="cap">{{SKEL_CAP}}</span>'+parts.join('<span class="pl">＋</span>');
+}
+function renderWhy(x){
+  const box=document.getElementById('why'),t=(x&&x[14])||'';
+  if(!t){box.hidden=true;box.innerHTML='';return}
+  box.hidden=false;box.innerHTML='<b>为什么这么说</b>'+esc(t);
+}
+function render(){const x=d[cur];
+  document.getElementById('ttl').textContent=(cur+1)+' · '+x[0];
+  document.getElementById('cn').textContent=x[1];
+  renderSkel(x);renderWhy(x);
+  let h='';
+  for(const it of SHOW){
+    if(!x[it.k])continue;
+    h+='<div class="item"><span class="k">'+it.t+'</span><span class="v">'+x[it.k]+'</span></div>';
+  }
+  if(!h)h='<div class="item"><span class="k">说明</span><span class="v">副歌尾句重复，无需逐项解析。</span></div>';
+  document.getElementById('det').innerHTML=h;
+  ly.querySelectorAll('.lrow').forEach((row,i)=>row.classList.toggle('on',i===cur));
+  renderNote();if(activeTab==='draw')requestAnimationFrame(fitPad);
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1600)}
+document.getElementById('clearNote').onclick=()=>{if(!notes[cur])return toast('本句还没有笔记');if(confirm('清空第 '+(cur+1)+' 句的笔记？')){notes[cur]='';saveNotes();renderNote();toast('已清空本句笔记')}};
+document.getElementById('exportNote').onclick=()=>{
+  const parts=[];notes.forEach((n,i)=>{const s=(n||'').trim();if(s)parts.push((i+1)+'. '+d[i][0]+'\n'+s)});
+  const txt=parts.length?('《{{SONG}}》我的逐句笔记：\n\n'+parts.join('\n\n')):'《{{SONG}}》我的逐句笔记：暂无内容';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('笔记已复制'),()=>showTxt(txt))}else showTxt(txt);
+};
+function showTxt(t){window.prompt('复制下面文字：',t)}
+(function(){
+  const b=document.getElementById('thinkBody'),t=document.getElementById('thinkTg');
+  let open=true;try{open=localStorage.getItem('study_think_open')!=='0'}catch(e){}
+  function setThink(v){b.hidden=!v;t.textContent=v?'收起':'展开';try{localStorage.setItem('study_think_open',v?'1':'0')}catch(e){}}
+  setThink(open);
+  document.getElementById('thinkBtn').onclick=()=>setThink(b.hidden);
+  document.getElementById('thinkTabs').addEventListener('click',e=>{
+    const btn=e.target.closest('.tab2');if(!btn)return;
+    document.querySelectorAll('.tab2').forEach(x=>x.classList.toggle('on',x===btn));
+    document.querySelectorAll('.tpane').forEach(p=>p.classList.toggle('on',p.dataset.p===btn.dataset.t));
+  });
+})();
+render();
+</script>
+</body>
+</html>
