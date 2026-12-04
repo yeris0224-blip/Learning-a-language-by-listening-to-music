@@ -30,6 +30,8 @@ agent_created: true
 
 分四段，前两段脚本做，第三段是判断（你来做），第四段交付（要用户点头）。
 
+下面命令里的 `scripts/...` 都相对 Skill 根目录（`~/.workbuddy/skills/lyrics-study-page/`）。在别的项目里调用时用绝对路径，例如 `python ~/.workbuddy/skills/lyrics-study-page/scripts/fetch_lyrics.py`。
+
 ### 第 1 段 · 取词（脚本）
 
 ```bash
