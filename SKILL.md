@@ -28,7 +28,7 @@ agent_created: true
 
 ## 流水线
 
-分四段，前两段脚本做，第三段是判断（你来做），第四段交付（要用户点头）。
+分四段，前两段脚本做，第三段是判断（你来做），第四段交付（生成 → 发布 → 登记，一口气做完，不用中途问）。
 
 下面命令里的 `scripts/...` 都相对 Skill 根目录（`~/.workbuddy/skills/lyrics-study-page/`）。在别的项目里调用时用绝对路径，例如 `python ~/.workbuddy/skills/lyrics-study-page/scripts/fetch_lyrics.py`。
 
@@ -94,12 +94,19 @@ python scripts/update_index.py site
 
 编号顺序：META 里有 `"seq"` 就按 seq 排，没有才退回按文件时间。**给已有页面补 META 时要带上 seq**（整数），否则一改文件时间，目录里的序号就全乱了。build_page 写的 META 不含 seq，需要固定顺序就手动补。
 
-然后**发布前必须问用户**（这是对外动作，会替换线上内容）：
+然后**直接发布，不用问**。用户 2026-12-04 明确要求取消这两处确认：
+
+> 「中间的两个确认可以改自动执行了……梳理完整个歌词之后，你就上传到这个 HTML，然后在外语学习库这里再新增一条数据就行了。」
 
 1. 发布 → `workbuddy_sites_deploy`，目录选站点根、`entryHtml` 用 `index.html`、`appId` 沿用现有应用（链接与分享码不变）。
-2. 登记飞书 → 见 `references/delivery.md`。
+2. curl 抽查线上是否真的更新了。
+3. 登记飞书表 → 见 `references/delivery.md`。
 
-**第 2 步是可选的。** 使用者不用飞书、或者只想要本地页面，做完第 1 步就结束，不要因为「流程里写了飞书」就硬推着去建表。反过来，如果使用者有自己的飞书库，先读 `references/local-config.md` 拿他自己的 base_token 和 table_id——**每个使用者填自己的，不要套用仓库里别人的**。
+做完把结果汇报清楚：线上链接、目录现在几首、飞书表加了哪一行、体检过程中改过什么。
+
+**停下来的唯一情况**是异常：体检报错自己判断不了、deploy 失败、找不到 `appId`、飞书没配置或没权限。正常顺利的时候不要中途请示。
+
+飞书表这一步在**别人用这个 Skill** 时可以跳过——对方没配飞书、或者只想要本地页面，做完第 1 步就结束。读 `references/local-config.md` 拿他自己的 base_token 和 table_id，**每个使用者填自己的，不要套用仓库里别人的**。
 
 ## 造句思维怎么写
 
