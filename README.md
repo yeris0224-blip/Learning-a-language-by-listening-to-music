@@ -40,13 +40,19 @@
 git clone <this-repo> ~/.workbuddy/skills/lyrics-study-page
 ```
 
-然后复制配置模板，填上你自己的飞书和多维表格信息：
+然后复制配置模板，填**你自己**的飞书和多维表格信息：
 
 ```bash
 cp references/local-config.example.md references/local-config.md
 ```
 
 `local-config.md` 被 `.gitignore` 排除，不会上传。
+
+**这份配置是每个使用者各填一份的**：仓库里只给占位符模板，不含任何人的真实 base_token、table_id 或分享码。谁用谁填，不要指望别人替你填好。
+
+### 不用飞书也能用
+
+飞书只承担两个可选功能——歌曲目录登记和文档归档。不需要的话，跑到 `build_page.py` + `update_index.py` 就结束了，本地页面照样能用，发布到在线链接也不需要飞书。`local-config.md` 里只用填 appId 那几项。
 
 ## 用法
 

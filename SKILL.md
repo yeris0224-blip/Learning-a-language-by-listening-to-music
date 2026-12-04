@@ -95,6 +95,8 @@ python scripts/update_index.py site
 1. 发布 → `workbuddy_sites_deploy`，目录选站点根、`entryHtml` 用 `index.html`、`appId` 沿用现有应用（链接与分享码不变）。
 2. 登记飞书 → 见 `references/delivery.md`。
 
+**第 2 步是可选的。** 使用者不用飞书、或者只想要本地页面，做完第 1 步就结束，不要因为「流程里写了飞书」就硬推着去建表。反过来，如果使用者有自己的飞书库，先读 `references/local-config.md` 拿他自己的 base_token 和 table_id——**每个使用者填自己的，不要套用仓库里别人的**。
+
 ## 造句思维怎么写
 
 六个入口按语种换维度，不逐字换皮：
@@ -123,4 +125,4 @@ python scripts/update_index.py site
 - `references/analysis-rules.md` — 两栏怎么写、按语种的解析要点、翻译校正实例
 - `references/think-modules.md` — 六入口内容标准与改写方法
 - `references/delivery.md` — 发布、飞书表、飞书文档同步
-- `references/local-config.md` — 你的飞书 base_token、table_id、doc_id、应用分享码（不进版本库；新机器从 `local-config.example.md` 复制）
+- `references/local-config.md` — **当前使用者自己的**飞书 base_token、table_id、doc_id、应用分享码（不进版本库；每人从 `local-config.example.md` 复制后填自己的值）
